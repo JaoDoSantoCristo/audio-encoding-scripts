@@ -1,3 +1,5 @@
+#!/bin/bash
+
 TOOL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd && echo -n x)"
 export TOOL_DIR=$(printf "%s" "${TOOL_DIR%x}")
 
@@ -21,8 +23,8 @@ export -f clamp
 
 function help {
 	echo 
-	echo "Multithreaded wrapper for exhale"
-	echo "Syntax: flac2m4a_threaded <quality> <list of files> <jobs>"
+	echo "Multithreaded wrapper for batch encoding"
+	echo "Syntax: flac2m4a_threaded <quality> <list of files> <jobs> <encoder script>"
 	echo
 }
 
@@ -32,7 +34,7 @@ then
 	exit 1
 fi
 
-export TOTAL_CORES=8
+export TOTAL_CORES="$(nproc)"
 export JOB_CORES="$(printf "%.0f" $((TOTAL_CORES / "$3")))"
 
 CORE_OFFSET=0
